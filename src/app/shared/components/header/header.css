@@ -1,0 +1,21 @@
+.app-header {
+  padding: 1.5rem  2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  background: #f6b3ab51;    
+}
+.title {
+  font-size: 18px;
+  font-weight: 500;
+  color: #fb4343;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.title span {
+  font-weight: 400;
+  color: rgba(222, 3, 3, 0.433);
+}
+

@@ -1,0 +1,22 @@
+<nav mat-tab-nav-bar [tabPanel]="tabPanel">
+  <a
+    mat-tab-link
+    routerLink="/chefs"
+    routerLinkActive
+    [routerLinkActiveOptions]="{ exact: true }"
+    #rlachef="routerLinkActive"
+    [active]="rlachef.isActive"
+    >Chefs</a
+  >
+  <a
+  mat-tab-link
+  routerLink="/recipes"
+  routerLinkActive
+  #rlaRecipes="routerLinkActive"
+  [active]="rlaRecipes.isActive"
+>
+  Recetas
+</a>
+</nav>
+
+<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>

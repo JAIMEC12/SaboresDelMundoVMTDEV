@@ -1,0 +1,60 @@
+<form [formGroup]="chefForm" class="chefForm">
+  <mat-dialog-content class="form-content">
+    <mat-form-field appearance="outline" class="field" subscriptSizing="dynamic">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="name" placeholder="Nombre" />
+      @if (chefForm.get('name')?.invalid && chefForm.get('name')?.touched) {
+        <mat-error>
+          El nombre es obligatorio.
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field" subscriptSizing="dynamic">
+      <mat-label>Género</mat-label>
+      <input matInput formControlName="gender" placeholder="Género" />
+
+      @if (chefForm.get('gender')?.invalid && chefForm.get('gender')?.touched) {
+        <mat-error>
+          El género es obligatorio.
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field" subscriptSizing="dynamic">
+      <mat-label>País</mat-label>
+      <input matInput formControlName="country" placeholder="País" />
+
+      @if (chefForm.get('country')?.invalid && chefForm.get('country')?.touched) {
+        <mat-error>
+          El país es obligatorio.
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field" subscriptSizing="dynamic">
+      <mat-label>Ciudad</mat-label>
+      <input matInput formControlName="city" placeholder="Ciudad" />
+
+      @if (chefForm.get('city')?.invalid && chefForm.get('city')?.touched) {
+        <mat-error>
+          La ciudad es obligatoria.
+        </mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="actions">
+    <button mat-button type="button" (click)="_dialogRef.close()">Cancelar</button>
+
+    <button
+      mat-flat-button
+      type="submit"
+      class="save-btn"
+      (click)="saveChef()"
+      [disabled]="chefForm.invalid || loading()"
+    >
+      Guardar
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,54 @@
+<div class="chef-detail">
+  <div class="container">
+    <button mat-stroked-button class="back-button" (click)="returnBack()">Volver</button>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <mat-spinner diameter="42"></mat-spinner>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+
+    @if (!loading() && !error() && chef(); as chef) {
+      <mat-card class="detail-card">
+        <div class="card-header">
+          <div class="header-content">
+            <div>
+              <span class="subtitle">Chef profesional</span>
+              <h1>{{ chef.name }}</h1>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="info-group">
+            <span class="info-label">Género</span>
+            <p class="info-value">{{ chef.gender }}</p>
+          </div>
+
+          <div class="info-sep">
+            <div class="info-group">
+              <span class="info-label">País</span>
+              <p class="info-value">{{ chef.country }}</p>
+            </div>
+
+            <div class="info-group">
+              <span class="info-label">Ciudad</span>
+              <p class="info-value">{{ chef.city }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button mat-flat-button class="edit-button" (click)="editChef(chef)">Editar chef</button>
+          <button mat-stroked-button color="warn" class="delete-button" (click)="openDialog(chef)">
+            Eliminar chef
+          </button>
+        </div>
+      </mat-card>
+    }
+  </div>
+</div>

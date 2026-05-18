@@ -1,0 +1,20 @@
+<div class="delete-dialog">
+	<div class="icon-wrap">
+		<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+			fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+			<path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+		</svg>
+		<p class="dialog-title">Eliminar chef</p>
+	</div>
+
+	<div class="dialog-body">
+		<p>¿Estás seguro de que deseas eliminar <strong>"{{ chef?.name }}"</strong>?</p>
+		<p class="sub">Esta acción no se puede deshacer.</p>
+	</div>
+
+	<div class="dialog-actions">
+		<button mat-stroked-button (click)="cancel()">Cancelar</button>
+		<button mat-flat-button color="warn" (click)="delete()">Eliminar</button>
+	</div>
+</div>

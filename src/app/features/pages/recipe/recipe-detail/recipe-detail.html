@@ -1,0 +1,63 @@
+<section class="recipe-detail-page">
+  <div class="page-container">
+    <button mat-stroked-button class="back-button" (click)="returnBack()">Volver</button>
+
+    @if (loading()) {
+      <div class="loading-container">
+        <mat-spinner diameter="42"></mat-spinner>
+        <span>Cargando detalle de la receta...</span>
+      </div>
+    }
+
+    @if (error()) {
+      <div class="error-message">{{ error() }}</div>
+    }
+
+    @if (!loading() && !error() && recipe(); as recipe) {
+      <mat-card class="detail-card">
+        <div class="card-header">
+          <div class="header-content">
+            <div>
+              <span class="section-subtitle">Receta gastronómica</span>
+              <h1>{{ recipe.name }}</h1>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="info-group">
+            <span class="info-label">Descripción</span>
+            <p class="info-value">{{ recipe.description }}</p>
+          </div>
+
+          <div class="info-sep">
+            <!--para separar-->
+            <div class="info-group">
+              <span class="info-label">País</span>
+              <p class="info-value">{{ recipe.country }}</p>
+            </div>
+
+            <div class="info-group">
+              <span class="info-label">Creación</span>
+              <p class="info-value">{{ recipe.createdAt }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-actions">
+          <button mat-flat-button class="edit-button" (click)="editRecipe(recipe)">
+            Editar receta
+          </button>
+          <button
+            mat-stroked-button
+            color="warn"
+            class="delete-button"
+            (click)="abrirDialog(recipe)"
+          >
+            Eliminar receta
+          </button>
+        </div>
+      </mat-card>
+    }
+  </div>
+</section>

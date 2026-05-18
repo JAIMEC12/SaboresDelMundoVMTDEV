@@ -1,0 +1,117 @@
+.chef-detail {
+  padding: 2rem 1.5rem;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.back-button {
+  margin-bottom: 2rem;
+}
+
+.detail-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: none;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+}
+
+.card-header {
+  padding: 1.5rem 1.75rem 1.25rem;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.error{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    font-size: 14px;
+    color: #c62828;
+}
+
+.subtitle {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(0, 0, 0, 0.4);
+  margin-bottom: 6px;
+}
+
+.card-header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 4px;
+  line-height: 1.2;
+}
+
+.recipe-id {
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.35);
+  font-family: monospace;
+  margin: 0;
+}
+
+.action-icons {
+  display: flex;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.card-body {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.info-label {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: rgba(0, 0, 0, 0.4);
+  margin-bottom: 4px;
+}
+
+.info-value {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.info-sep {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.card-actions {
+  padding: 1.25rem 1.75rem;
+  border-top: 0.5px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: 10px;
+}
+
+.edit-button {
+  flex: 1;
+}
+
+.delete-button {
+  flex: 1;
+}
+
+.delete-icon-btn:hover {
+  color: #d32f2f;
+  background: rgba(211, 47, 47, 0.08);
+}

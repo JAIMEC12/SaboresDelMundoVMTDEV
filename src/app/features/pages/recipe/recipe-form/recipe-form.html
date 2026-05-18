@@ -1,0 +1,48 @@
+<form [formGroup]="recipeForm" class="recipeForm">
+  <mat-dialog-content class="form-content">
+    <mat-form-field appearance="outline" class="field" subscriptSizing="dynamic">
+      <mat-label>Nombre</mat-label>
+      <input matInput formControlName="name" placeholder="Nombre" />
+      @if (recipeForm.get('name')?.hasError('required')) {
+        <mat-error> El nombre es obligatorio. </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field" subscriptSizing="dynamic">
+      <mat-label>Descripción</mat-label>
+      <textarea
+        matInput
+        formControlName="description"
+        rows="4"
+        placeholder="Descripción"
+      ></textarea>
+
+      @if (recipeForm.get('description')?.hasError('required')) {
+        <mat-error> La descripción es obligatoria. </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field" subscriptSizing="dynamic">
+      <mat-label>País</mat-label>
+      <input matInput formControlName="country" placeholder="País" />
+
+      @if (recipeForm.get('country')?.hasError('required')) {
+        <mat-error> El país es obligatorio. </mat-error>
+      }
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions class="actions">
+    <button mat-button type="button" (click)="_dialogRef.close()">Cancelar</button>
+
+    <button
+      mat-flat-button
+      type="submit"
+      class="save-btn"
+      (click)="saveRecipe()"
+      [disabled]="recipeForm.invalid || loading()"
+    >
+      Guardar
+    </button>
+  </mat-dialog-actions>
+</form>
